@@ -40,7 +40,7 @@ a{color:inherit}
 
 /* ---------- top bar ---------- */
 .bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--gutter);mix-blend-mode:normal;transition:background .3s}
-.bar.solid{background:rgba(11,35,40,.86);backdrop-filter:blur(10px)}
+.bar,.bar.solid{background:rgba(11,35,40,.42);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(242,239,232,.08)}
 .bar .mark{font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:.01em;text-decoration:none;line-height:1}
 .bar nav{display:flex;gap:clamp(12px,2.4vw,28px);align-items:center;font-size:15px}
 .bar nav a{text-decoration:none;opacity:.78}
@@ -328,6 +328,35 @@ body{font-size:clamp(16px,.32vw + 12.5px,21px)}
   .m-only{display:none}
   .shots{height:auto}
   .shots figure.concept svg{height:auto}
+}
+
+/* ===== refresh 2: rounded scroll videos, room under the bar, no text overlap, vertical builds ===== */
+:root{--barh:64px;--air:clamp(18px,3svh,32px)}
+#magna .stage,#launch .stage{padding-top:calc(var(--barh) + var(--air));padding-bottom:var(--air);align-items:center}
+.jump-wrap,.launch-wrap{height:calc(100svh - var(--barh) - var(--air)*2 - 22px);max-width:none;width:auto;border-radius:26px;overflow:visible}
+.jump-wrap canvas,.launch-wrap canvas{border-radius:26px}
+.launch-wrap{box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.jump-wrap{box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.jump-wrap .scrub,.launch-wrap .scrub{bottom:-14px;border-radius:3px;left:12%;right:12%}
+.jump-wrap .scrub i,.launch-wrap .scrub i{border-radius:3px}
+/* crossfades: the old line leaves before the new one arrives */
+.fade{transition:opacity .16s ease,transform .16s ease}
+.fade.on{transition:opacity .45s ease .2s,transform .55s cubic-bezier(.2,.7,.2,1) .2s}
+.result{transition:opacity .2s ease}
+/* pitch tracking: room under the bar, rounded shots, report fills the frame */
+#data .stage{padding-top:calc(var(--barh) + var(--air));padding-bottom:var(--air);grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.shots{height:calc(100svh - var(--barh) - var(--air)*2)}
+.shots img{max-height:100%;border-radius:16px;border:1px solid var(--steel)}
+.shots figure.concept svg{height:100%;width:auto;max-width:100%;border-radius:16px}
+/* builds: scroll down, two columns */
+.strip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;overflow:visible;scroll-snap-type:none;padding-bottom:0}
+.build .media{border-radius:14px}
+@media (max-width:1100px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.strip{grid-template-columns:minmax(0,1fr)}.build:nth-child(even) .media{margin-top:0}}
+@media (max-width:900px), (max-aspect-ratio:4/5){
+  #magna .stage,#launch .stage,#data .stage{padding-top:calc(var(--barh) + 14px)}
+  .jump-wrap,.launch-wrap{height:max(200px,min(54svh,120vw,calc(100svh - 380px)))}
+  .shots{height:min(42svh,calc(100svh - 400px))}
 }
 </style>
 </head>
@@ -658,7 +687,7 @@ body{font-size:clamp(16px,.32vw + 12.5px,21px)}
       <h2 class="chapter">Built by hand</h2>
       <p>Older hardware and code projects. These are what got me into prosthetics and biomechanics.</p>
     </div>
-    <div class="strip" tabindex="0" aria-label="Projects, scroll sideways">
+    <div class="strip" aria-label="Projects">
       <article class="build">
         <div class="media"><video data-autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="assets/video/prosthetic-joint.jpg" aria-label="The 3D-printed prosthetic joint flexing"><source src="assets/video/prosthetic-joint.mp4" type="video/mp4"></video></div>
         <h3>Piezo-controlled prosthetic joint</h3>
