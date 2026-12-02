@@ -358,6 +358,21 @@ body{font-size:clamp(16px,.32vw + 12.5px,21px)}
   .jump-wrap,.launch-wrap{height:max(200px,min(54svh,120vw,calc(100svh - 380px)))}
   .shots{height:min(42svh,calc(100svh - 400px))}
 }
+
+/* ===== refresh 3: bigger scroll videos, rounded hero photos ===== */
+.jump-wrap,.launch-wrap{height:calc(100svh - var(--barh) - 44px)}
+.jump-wrap{aspect-ratio:9/16}.launch-wrap{aspect-ratio:3/4}
+.jump-wrap canvas,.launch-wrap canvas{object-fit:cover}
+.jump-wrap .scrub,.launch-wrap .scrub{bottom:14px;left:18%;right:18%;z-index:2}
+#magna .stage,#launch .stage{padding-top:calc(var(--barh) + 22px);padding-bottom:22px}
+#top .frame{border-radius:26px;height:min(calc(100svh - var(--barh) - 140px),calc(42vw * 1.25));margin-bottom:28px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+#top .frame img{border-radius:26px}
+#top .stage{padding-top:calc(var(--barh) + 28px)}
+@media (max-width:900px), (max-aspect-ratio:4/5){
+  .jump-wrap{height:max(220px,min(60svh,150vw,calc(100svh - 330px)))}
+  .launch-wrap{height:max(220px,min(56svh,110vw,calc(100svh - 340px)));max-width:calc(100vw - 2*var(--gutter))}
+  #top .frame{height:max(180px,min(44svh,95vw,calc(100svh - 400px)));margin-bottom:12px}
+}
 </style>
 </head>
 <body>
