@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "teal-on-paper"
+ ],
+ "types": [
+  "host"
+ ],
+ "dealt": [
+  "host",
+  "red-hat",
+  "figtree"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-02T20:47:39.349Z",
+   "seed": "e3a1c7aa"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-02T20:47:39.349Z",
+   "seed": "e3a1c7aa"
+  }
+ ]
+}
